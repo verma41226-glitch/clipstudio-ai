@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>ClipStudio AI — Video Clipper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>ClipStudio <b>AI</b></span></a>
+    <span class="local-badge"><i></i> Runs in your browser</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+      <h1>Turn long videos into<br><span>shareable moments.</span></h1>
+      <p class="subhead">Upload a video, choose the moment you want, and export a short clip. Your video stays on your device.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel" id="dropzone">
+        <div class="upload-icon">↑</div>
+        <h2>Start with a video</h2>
+        <p>Drag and drop a video here, or choose a file from your device.</p>
+        <label class="primary-button" for="videoInput">Choose video</label>
+        <input id="videoInput" type="file" accept="video/*" hidden>
+        <p class="fine-print">Best with MP4 or WebM · Video is not uploaded to a server</p>
+      </div>
+
+      <div class="editor hidden" id="editor">
+        <div class="video-column">
+          <div class="section-heading"><div><p class="eyebrow">PREVIEW</p><h2>Your video</h2></div><button class="text-button" id="changeVideo">Change video</button></div>
+          <div class="video-frame"><video id="video" controls playsinline></video></div>
+          <p class="file-name" id="fileName"></p>
+        </div>
+
+        <div class="controls-column">
+          <div class="section-heading"><div><p class="eyebrow">CLIP EDITOR</p><h2>Select a moment</h2></div></div>
+          <p class="helper">Choose the start and end of the clip you want to save.</p>
+          <div class="time-grid">
+            <label>Start time <input id="startTime" type="number" min="0" step="0.1" value="0"></label>
+            <label>End time <input id="endTime" type="number" min="0" step="0.1" value="10"></label>
+          </div>
+          <div class="duration-line"><span>Clip duration</span><b id="duration">10.0 seconds</b></div>
+          <button class="primary-button export-button" id="exportButton">Export clip</button>
+          <p class="status" id="status" role="status">Your original video stays on your device.</p>
+          <a class="download-link hidden" id="downloadLink" download="clipstudio-clip.webm">Download your clip</a>
+          <div class="notice"><b>Prototype note</b><p>This first version trims a section you select and exports WebM. Automatic AI highlight detection, captions and smart vertical reframing are not included yet.</p></div>
+        </div>
+      </div>
+    </section>
+    <footer>ClipStudio AI · Early browser prototype</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
